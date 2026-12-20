@@ -418,7 +418,7 @@ I used the Code0 VS Code extension on this repository to understand the status e
 
 ### 2. Reviewing the mobile form layout fix
 
-- **What I asked Code0:** To analyze commit `254d5d6` and explain the blank gap above the Add job button at 390px.
+- **What I asked Code0:** To analyze the recent mobile form gap fix and explain the blank gap above the Add job button at 390px.
 - **How Code0 helped:** It found that `flex: 1 1 320px` on `.form-hint` sets a width on desktop, but the media query switches `.form-footer` to `flex-direction: column`, so the 320px becomes a height. The hint text fills only the first line, which leaves about 300px of blank space. It agreed that `.form-hint { flex: none }` inside the media query is the smallest fix.
 - **How I verified it:** I inspected the responsive rule in `client/src/App.css`, confirmed the hint height at 390px in the browser, ran `cd client && npm run build`, and re-captured `docs/screenshots/dashboard-mobile.png` (no horizontal overflow).
 - **Outcome:** Confirmed the `flex: none` fix is minimal. The mobile layout renders without the gap, and the desktop layout is not changed.
