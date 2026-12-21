@@ -4,6 +4,13 @@ A lightweight dead-man's switch for scheduled jobs. Create a monitor for any cro
 
 No background scheduler or stored status field is required: status is calculated from the job's last ping and its schedule every time the API reads it, so there is nothing to drift out of date.
 
+## Live Demo
+
+- **Dashboard:** https://uptime-pulse-six.vercel.app
+- **API health check:** https://uptime-pulse-zdx9.onrender.com/api/health
+
+The app runs on free hosting (Vercel, Render, MongoDB Atlas). The Render API is free and sleeps after 15 minutes of no use. The first request can take about 50 seconds. Wait for it to wake up.
+
 ## Features
 
 - **Job management** — create, list, view, update, pause/resume, and delete monitored jobs.
